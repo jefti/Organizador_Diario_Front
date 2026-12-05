@@ -1,30 +1,47 @@
-.app-header { position: sticky; top: 16px; z-index: 10; display: flex; align-items: center; justify-content: flex-start; gap: 18px; margin-bottom: 34px; padding: 10px 12px 10px 14px; border: 1px solid #263653; border-radius: 16px; background: #1e2a40; box-shadow: 0 14px 30px #21304d2b; }
+.app-header { position: sticky; top: 16px; z-index: 10; display: flex; align-items: center; justify-content: flex-start; gap: 18px; margin-bottom: 34px; padding: 10px 12px 10px 14px; border: 1px solid #466184; border-radius: 16px; background: #2d4263; box-shadow: 0 14px 30px #21304d2b; }
 .brand { display: flex; align-items: center; flex: 0 0 auto; color: #f8faff; }
 .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #c9d2ff66; border-radius: 13px; background: linear-gradient(145deg, #c7d0ff 0%, #8f9ff3 100%); color: #1e2a40; box-shadow: inset 0 1px #ffffffaa, 0 7px 16px #111a2c4d; }
 .brand-mark ion-icon { width: 24px; height: 24px; stroke-width: 2.2; }
 .brand strong, .brand small { display: block; line-height: 1.15; }
 .brand small { margin-top: 3px; color: #b8c3d6; font-size: .68rem; }
-.app-navigation { display: flex; gap: 4px; min-width: 0; margin-left: 8px; padding: 4px; border-radius: 10px; background: #172136; overflow: visible; }
+.app-navigation { display: flex; gap: 8px; min-width: 0; margin-left: 8px; padding: 0; background: transparent; overflow: visible; }
 .app-navigation::-webkit-scrollbar { display: none; }
-.app-navigation button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 16px; border-radius: 7px; background: transparent; color: #c7d0df; font-weight: 750; }
-.app-navigation button:hover:not(:disabled) { color: #fff; background: #30405d; }
+.app-navigation button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 14px 8px; border: 0 !important; border-bottom: 3px solid transparent !important; border-radius: 0 !important; background: transparent !important; color: #b9c7d9; font-weight: 550; }
+.app-navigation button:hover:not(:disabled) { color: #fff; background: transparent !important; border-bottom-color: #91a7cc !important; }
 .app-navigation button:disabled, .account-dropdown button:disabled { cursor: wait; opacity: .55; }
-.app-navigation button.active { background: #aab8ff; color: #1e2a40; }
+.app-navigation button.active { background: transparent !important; color: #fff; border-bottom-color: #fff !important; font-weight: 750; }
 .nav-group { position: relative; }
 .nav-group-trigger { white-space: nowrap; }
 .nav-group .account-dropdown { top: calc(100% + 10px); left: 0; }
-.nav-group .account-dropdown button.active { background: #e9eef8; color: #344b82; }
+.nav-group .account-dropdown button.active { background: transparent; color: #344b82; }
 .nav-icon { display: none; font-size: 1.35rem; line-height: 1; }
 .app-navigation ion-icon, .account-dropdown ion-icon { width: 18px; height: 18px; flex: 0 0 auto; }
 .account-menu .coin-balance { position: absolute; right: -9px; bottom: -5px; z-index: 2; display: inline-flex; align-items: center; gap: 3px; min-height: 22px; padding: 2px 7px; border: 1px solid #f1ca6b; border-radius: 999px; background: #27324a; color: #f6d783; font-size: .78rem; font-weight: 850; box-shadow: 0 3px 8px #111a2c66; }
 .account-menu .coin-balance ion-icon { width: 14px; height: 14px; }
-.app-header .profile-menu-button { display: grid; place-items: center; flex: 0 0 52px; width: 52px; height: 52px; min-width: 52px; min-height: 52px; box-sizing: border-box; padding: 0 !important; overflow: hidden; border: 1px solid #70809c; border-radius: 50% !important; background: #eef2f7 !important; color: #5269a6; }
+.app-header .profile-menu-button { display: grid; place-items: center; flex: 0 0 52px; width: 52px; height: 52px; min-width: 52px; min-height: 52px; box-sizing: border-box; padding: 0 !important; overflow: hidden; border: 1px solid transparent !important; border-radius: 50% !important; background: #eef2f7 !important; color: #5269a6; }
 .profile-menu-button ion-icon { width: 23px; height: 23px; }
 .profile-menu-button img { display: block; width: 100%; height: 100%; min-width: 100%; min-height: 100%; object-fit: cover; }
-.profile-menu-button.active { outline: 3px solid #aab8ff; outline-offset: 2px; }
+.profile-menu-button.active { border-color: #fff !important; outline: 3px solid #fff; outline-offset: 0; box-shadow: none !important; }
+.app-header .profile-menu-button:focus-visible { border-color: #fff !important; outline: 3px solid #fff !important; outline-offset: 0; box-shadow: none !important; }
 .account-menu { position: relative; flex: 0 0 auto; }
 .account-menu { margin-left: 0; }
-.account-dropdown { position: absolute; top: calc(100% + 10px); left: 0; z-index: 20; display: grid; min-width: 150px; gap: 4px; padding: 6px; border: 1px solid #d7dfeb; border-radius: 12px; background: #fbfcfe; box-shadow: 0 14px 30px #21304d26; }
-.account-dropdown button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 10px 11px; border-radius: 8px; background: transparent; color: #344158; font-weight: 700; text-align: left; }
-.account-dropdown button:hover:not(:disabled) { background: #e9eef8; color: #344b82; }
-@media (max-width: 560px) { .app-header { position: fixed; top: auto; right: 8px; bottom: 8px; left: 8px; width: auto; max-width: none; gap: 6px; margin: 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); border-radius: 18px; box-shadow: 0 4px 28px #21304d3d; } .brand { display: none; } .app-navigation { flex: 1 1 auto; min-width: 0; gap: 4px; padding: 0; background: transparent; } .app-navigation button { flex: 0 0 76px; min-width: 76px; flex-direction: column; gap: 3px; min-height: 54px; padding: 6px 8px; border-radius: 10px; font-size: .82rem; } .app-navigation button.active { background: #aab8ff; } .nav-label { display: block; } .app-header .profile-menu-button { flex: 0 0 58px; width: 58px; height: 58px; min-width: 58px; min-height: 58px; border: 0; } .account-menu .coin-balance { right: -7px; bottom: -4px; } .account-dropdown, .nav-group .account-dropdown { top: auto; left: 0; bottom: calc(100% + 10px); min-width: 164px; } .nav-group .account-dropdown button { flex-direction: row; min-height: 44px; padding: 10px 11px; } }
+.account-dropdown { position: absolute; top: calc(100% + 10px); left: 0; z-index: 20; display: grid; min-width: 150px; padding: 6px 12px; border: 1px solid #d7dfeb; border-radius: 12px; background: #fbfcfe; box-shadow: 0 14px 30px #21304d26; }
+.account-dropdown button { all: unset; display: flex; align-items: center; gap: 9px; width: 100%; box-sizing: border-box; padding: 11px 2px; border-bottom: 1px solid #e5eaf2; color: #344158; cursor: pointer; font: inherit; font-weight: 700; text-align: left; }
+.account-dropdown button:last-child { border-bottom: 0; }
+.account-dropdown button:hover:not(:disabled) { background: transparent; color: #344b82; }
+.account-dropdown button:disabled { cursor: wait; opacity: .55; }
+.account-dropdown .logout-menu-button { color: #344158; }
+.account-dropdown .logout-menu-button:hover:not(:disabled) { background: transparent; color: #344b82; }
+@media (max-width: 560px) { .app-header { position: fixed; top: auto; right: 8px; bottom: 8px; left: 8px; width: auto; max-width: none; gap: 6px; margin: 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); border-radius: 18px; box-shadow: 0 4px 28px #21304d3d; } .brand { display: none; } .app-navigation { flex: 1 1 auto; min-width: 0; gap: 4px; padding: 0; background: transparent; } .app-navigation button { flex: 0 0 76px; min-width: 76px; flex-direction: column; gap: 3px; min-height: 54px; padding: 6px 8px 4px; border-bottom-width: 3px !important; border-radius: 0 !important; font-size: .82rem; } .app-navigation button.active { background: transparent !important; color: #fff; border-bottom-color: #fff !important; } .nav-label { display: block; } .app-header .profile-menu-button { flex: 0 0 58px; width: 58px; height: 58px; min-width: 58px; min-height: 58px; border: 0; } .account-menu .coin-balance { right: -7px; bottom: -4px; } .account-dropdown, .nav-group .account-dropdown { top: auto; left: 0; bottom: calc(100% + 10px); min-width: 164px; } .nav-group .account-dropdown button { flex-direction: row; min-height: 44px; padding: 10px 11px; } }
+.account-dropdown button,
+.account-dropdown button:hover:not(:disabled),
+.account-dropdown button.active { background: transparent !important; border: 0 !important; border-bottom: 1px solid #e5eaf2 !important; border-radius: 0 !important; box-shadow: none !important; color: #344158 !important; padding: 11px 2px !important; }
+.account-dropdown button:last-child { border-bottom: 0 !important; }
+.app-header .app-navigation > button,
+.app-header .app-navigation > button:hover:not(:disabled),
+.app-header .app-navigation .nav-group > button,
+.app-header .app-navigation .nav-group > button:hover:not(:disabled) { color: #b9c7d9 !important; font-weight: 550 !important; background: transparent !important; }
+.app-header .app-navigation > button.active,
+.app-header .app-navigation > button.active:hover:not(:disabled),
+.app-header .app-navigation .nav-group > button.active,
+.app-header .app-navigation .nav-group > button.active:hover:not(:disabled) { color: #fff !important; font-weight: 750 !important; background: transparent !important; border-bottom-color: #fff !important; }
