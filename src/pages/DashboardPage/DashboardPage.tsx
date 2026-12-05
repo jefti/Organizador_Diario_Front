@@ -31,7 +31,7 @@ export function DashboardPage({ onLogout, onNavigate }: Props) {
     catch (exception) { setTasks(before); setError(exception instanceof Error ? exception.message : 'Não foi possível salvar a conclusão.'); }
     finally { setPending(current => ({ ...current, [taskId]: (current[taskId] ?? []).filter(item => `${taskId}:${item}` !== key) })); }
   }
-  async function logout() { try { await api('/auth/logout', { method: 'POST' }); } finally { onLogout(); } }
+  async function logout() { try { await api('/auth/logout', { method: 'POST' }); } finally { sessionStorage.removeItem('organizador_access_token'); onLogout(); } }
   const completed = tasks.filter(task => task.done).length;
   return <main className="dashboard-page"><AppMenu active="today" onNavigate={onNavigate} onLogout={logout} /><section className="page-intro"><span className="eyebrow">VISÃO DIÁRIA</span><h1>Diário</h1></section><DateNavigator date={date} completed={completed} total={tasks.length} onChange={setDate} />{error && <div className="error">{error}</div>}<section className="task-list">{tasks.length === 0 ? <div className="card empty">Nenhuma tarefa para este dia.</div> : [...tasks].sort((a, b) => Number(a.done) - Number(b.done)).map(task => <TaskCard key={task.id} task={task} pendingOccurrences={pending[task.id]} onToggle={occurrence => toggle(task.id, occurrence)} />)}</section></main>;
 }

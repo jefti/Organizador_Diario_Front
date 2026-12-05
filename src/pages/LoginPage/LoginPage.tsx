@@ -12,7 +12,7 @@ export function LoginPage({ onLogin }: Props) {
 
   async function submit(event: FormEvent) {
     event.preventDefault(); setError(''); setLoading(true);
-    try { await api('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }); onLogin(); }
+    try { const result = await api<{ accessToken: string }>('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }); sessionStorage.setItem('organizador_access_token', result.accessToken); onLogin(); }
     catch (exception) { setError(exception instanceof Error ? exception.message : 'Falha no login'); }
     finally { setLoading(false); }
   }

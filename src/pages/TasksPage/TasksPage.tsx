@@ -49,7 +49,7 @@ export function TasksPage({ onNavigate, onLogout }: Props) {
 
   async function logout() {
     try { await api('/auth/logout', { method: 'POST' }); }
-    finally { onLogout(); }
+    finally { sessionStorage.removeItem('organizador_access_token'); onLogout(); }
   }
 
   const closeEditor = () => { setCreating(false); setEditing(undefined); };
