@@ -1,0 +1,6 @@
+import { FormEvent, useState } from 'react';
+import { WEEKDAYS } from '../../constants/weekdays';
+import './TaskForm.css';
+
+type Props = { onSubmit: (data: { title: string; timesPerDay: number; weekdays: number[] }) => Promise<void> };
+export function TaskForm({ onSubmit }: Props) { const [title, setTitle] = useState(''); const [timesPerDay, setTimesPerDay] = useState(1); const [weekdays, setWeekdays] = useState<number[]>([new Date().getDay()]); async function submit(event: FormEvent) { event.preventDefault(); if (!title.trim() || !weekdays.length) return; await onSubmit({ title, timesPerDay, weekdays }); setTitle(''); } return <form className="card task-form" onSubmit={submit}><h2>Nova tarefa</h2><input placeholder="Ex.: Estudar 30 minutos" value={title} onChange={event => setTitle(event.target.value)} /><div className="days">{WEEKDAYS.map((day, index) => <button type="button" className={weekdays.includes(index) ? 'selected' : ''} onClick={() => setWeekdays(weekdays.includes(index) ? weekdays.filter(item => item !== index) : [...weekdays, index])} key={day}>{day}</button>)}</div><div className="form-row"><label>Vezes ao dia<input type="number" min="1" max="20" value={timesPerDay} onChange={event => setTimesPerDay(Number(event.target.value))} /></label><button type="submit">Adicionar</button></div></form>; }

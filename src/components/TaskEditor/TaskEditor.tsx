@@ -1,0 +1,23 @@
+import { FormEvent, useState } from 'react';
+import { WEEKDAYS } from '../../constants/weekdays';
+import { ManagedTask } from '../../types/managed-task';
+import './TaskEditor.css';
+
+type FormData = { title: string; description: string; weekdays: number[]; timesPerDay: number };
+type Props = { task?: ManagedTask; onSave: (data: FormData) => Promise<void>; onCancel?: () => void };
+
+export function TaskEditor({ task, onSave, onCancel }: Props) {
+  const [title, setTitle] = useState(task?.title ?? '');
+  const [description, setDescription] = useState(task?.description ?? '');
+  const [weekdays, setWeekdays] = useState(task?.weekdays ?? [new Date().getDay()]);
+  const [timesPerDay, setTimesPerDay] = useState(task?.timesPerDay ?? 1);
+  function toggleWeekday(day: number) { setWeekdays(current => current.includes(day) ? current.filter(item => item !== day) : [...current, day].sort()); }
+  async function submit(event: FormEvent) { event.preventDefault(); if (!title.trim() || !weekdays.length) return; await onSave({ title: title.trim(), description, weekdays, timesPerDay }); }
+  return <form className="card task-editor" onSubmit={submit}>
+    <div className="editor-heading"><div><span className="eyebrow">CONFIGURAÇÃO</span><h2>{task ? 'Editar tarefa' : 'Nova tarefa'}</h2></div>{onCancel && <button type="button" className="text-button" onClick={onCancel}>Cancelar</button>}</div>
+    <label>Nome<input value={title} onChange={event => setTitle(event.target.value)} placeholder="Ex.: Estudar 30 minutos" required /></label>
+    <label>Observação <span className="optional">(opcional)</span><textarea value={description} onChange={event => setDescription(event.target.value)} placeholder="Detalhes ou instruções" maxLength={500} /></label>
+    <div className="weekday-section"><div className="weekday-heading"><label>Dias da semana</label><small>{weekdays.length} selecionado(s)</small></div><div className="editor-days">{WEEKDAYS.map((day, index) => { const selected = weekdays.includes(index); return <button type="button" aria-pressed={selected} className={selected ? 'selected' : ''} onClick={() => toggleWeekday(index)} key={day}><span>{selected ? '✓' : '+'}</span>{day}</button>; })}</div></div>
+    <div className="editor-footer"><label>Vezes ao dia<input type="number" min="1" max="20" value={timesPerDay} onChange={event => setTimesPerDay(Number(event.target.value))} /></label><button type="submit">{task ? 'Salvar alterações' : 'Criar tarefa'}</button></div>
+  </form>;
+}

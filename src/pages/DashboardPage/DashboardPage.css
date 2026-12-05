@@ -1,0 +1,1 @@
+.dashboard-page { max-width: 720px; margin: auto; padding: 16px 20px 48px; } .page-intro { margin: 0 0 24px; } .page-intro h1 { margin-top: 7px; } .task-list { display: grid; gap: 12px; } .empty { padding: 30px; text-align: center; color: #718078; } @media (max-width: 500px) { .dashboard-page { padding: 8px 14px 36px; } }
