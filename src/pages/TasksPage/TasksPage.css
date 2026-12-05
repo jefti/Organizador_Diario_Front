@@ -1,8 +1,13 @@
 .tasks-page { width: min(100%, 1100px); max-width: 100%; margin: 0 auto; padding: 16px 20px 48px; }
-.page-intro { margin-bottom: 24px; }
+.tasks-page .page-intro { display: flex; align-items: center; justify-content: flex-start; gap: 26px; margin-bottom: 24px; }
+.tasks-page .page-intro > div { min-width: 0; }
 .page-intro h1 { margin: 7px 0 4px; }
 .page-intro p { margin-top: 0; }
-.new-task-button { width: 100%; margin: 0 0 14px; border: 1px dashed #9aa9bf; background: #eef2f7; color: #5369d6; }
+.new-task-button { display: grid; place-items: center; flex: 0 0 64px; width: 64px; height: 64px; box-sizing: border-box; margin: 0; padding: 0 !important; border: 1px solid #7184dc; border-radius: 12px; background: #5369d6; color: #fff; line-height: 1; box-shadow: 0 7px 14px #5369d633; }
+.new-task-button ion-icon { width: 28px; height: 28px; }
+.new-task-button:hover:not(:disabled) { background: #4359c1; transform: translateY(-1px); }
+.new-task-button.is-editor-open { border-color: #d99aa5; background: #a95363; box-shadow: 0 7px 14px #a9536333; }
+.new-task-button.is-editor-open:hover:not(:disabled) { background: #8f4050; }
 .new-task-button:disabled { cursor: wait; opacity: .5; }
 .managed-task-list { display: grid; gap: 12px; margin-top: 14px; }
 .managed-task { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; padding: 18px 20px; }
@@ -19,4 +24,4 @@
 .action-icon { font-size: 1.05em; line-height: 1; }
 .page-loading { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 12px 0; color: #5269a6; font-size: .9rem; font-weight: 700; }
 .page-loading.large { min-height: 120px; }
-@media (max-width: 560px) { .tasks-page { width: 100%; padding: 12px 10px 24px; } .page-intro { margin-bottom: 12px; } .managed-task { align-items: stretch; flex-direction: column; gap: 14px; width: 100%; padding: 16px 14px; } .managed-task h2 { font-size: 1.25rem; } .managed-task small { display: block; font-size: .95rem; line-height: 1.45; } .task-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 42px; gap: 8px; width: 100%; align-items: center; } .task-actions button { min-height: 48px; width: 100%; } .reorder-controls { grid-column: 3; grid-row: 1; display: flex; flex-direction: column; gap: 4px; width: 42px; } .reorder-button { width: 42px; height: 30px; min-height: 30px !important; } .task-actions .secondary { grid-column: 1; grid-row: 1; } .task-actions .archive-button { grid-column: 2; grid-row: 1; background: #fff1f3; color: #8c3340; padding: 10px 8px; } .page-loading.large { min-height: 72px; } }
+@media (max-width: 560px) { .tasks-page { width: 100%; padding: 12px 10px 24px; } .tasks-page .page-intro { align-items: center; gap: 18px; margin-bottom: 18px; } .new-task-button { flex-basis: 52px; width: 52px; height: 52px; border-radius: 10px; } .new-task-button ion-icon { width: 25px; height: 25px; } .managed-task { align-items: stretch; flex-direction: column; gap: 14px; width: 100%; padding: 16px 14px; } .managed-task h2 { font-size: 1.25rem; } .managed-task small { display: block; font-size: .95rem; line-height: 1.45; } .task-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 42px; gap: 8px; width: 100%; align-items: center; } .task-actions button { min-height: 48px; width: 100%; } .reorder-controls { grid-column: 3; grid-row: 1; display: flex; flex-direction: column; gap: 4px; width: 42px; } .reorder-button { width: 42px; height: 30px; min-height: 30px !important; } .task-actions .secondary { grid-column: 1; grid-row: 1; } .task-actions .archive-button { grid-column: 2; grid-row: 1; background: #fff1f3; color: #8c3340; padding: 10px 8px; } .page-loading.large { min-height: 72px; } }
