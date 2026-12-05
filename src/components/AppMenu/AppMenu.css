@@ -12,8 +12,6 @@
 .app-navigation button.active { background: #aab8ff; color: #1e2a40; }
 .nav-group { position: relative; }
 .nav-group-trigger { white-space: nowrap; }
-.nav-chevron { width: 14px !important; height: 14px !important; transition: transform .15s ease; }
-.nav-group-trigger[aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
 .nav-group .account-dropdown { top: calc(100% + 10px); left: 0; }
 .nav-group .account-dropdown button.active { background: #e9eef8; color: #344b82; }
 .nav-icon { display: none; font-size: 1.35rem; line-height: 1; }

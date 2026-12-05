@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './AppMenu.css';
 import { IonIcon } from '@ionic/react';
-import { cashOutline, chevronDownOutline, logOutOutline, personCircleOutline } from 'ionicons/icons';
+import { cashOutline, logOutOutline, personCircleOutline } from 'ionicons/icons';
 import { Page, primaryNavigationItems, registrationItems, registrationMenu } from '../../app/navigation';
 
 type Props = { active: Page; onNavigate: (page: Page) => void; onLogout: () => void; busy?: boolean; profileImageUrl?: string | null; coinBalance?: number };
@@ -20,7 +20,7 @@ export function AppMenu({ active, onNavigate, onLogout, busy = false, profileIma
       </div>
       <nav className="app-navigation" aria-label="Navegação principal">
         {primaryNavigationItems.map(item => <button key={item.page} disabled={busy} className={active === item.page ? 'active' : ''} onClick={() => onNavigate(item.page)}><IonIcon icon={item.icon} aria-hidden="true" /><span className="nav-label">{item.label}</span></button>)}
-        <div className="nav-group"><button disabled={busy} className={`nav-group-trigger ${active === 'tasks' ? 'active' : ''}`} onClick={() => setRegistrationsOpen(current => !current)} aria-expanded={registrationsOpen} aria-haspopup="menu"><IonIcon icon={registrationMenu.icon} aria-hidden="true" /><span className="nav-label">{registrationMenu.label}</span><IonIcon className="nav-chevron" icon={chevronDownOutline} aria-hidden="true" /></button>{registrationsOpen && <div className="account-dropdown" role="menu">{registrationItems.map(item => <button key={item.page} disabled={busy} role="menuitem" className={active === item.page ? 'active' : ''} onClick={() => { setRegistrationsOpen(false); onNavigate(item.page); }}><IonIcon icon={item.icon} aria-hidden="true" />{item.label}</button>)}</div>}</div>
+        <div className="nav-group"><button disabled={busy} className={`nav-group-trigger ${active === 'tasks' ? 'active' : ''}`} onClick={() => setRegistrationsOpen(current => !current)} aria-expanded={registrationsOpen} aria-haspopup="menu"><IonIcon icon={registrationMenu.icon} aria-hidden="true" /><span className="nav-label">{registrationMenu.label}</span></button>{registrationsOpen && <div className="account-dropdown" role="menu">{registrationItems.map(item => <button key={item.page} disabled={busy} role="menuitem" className={active === item.page ? 'active' : ''} onClick={() => { setRegistrationsOpen(false); onNavigate(item.page); }}><IonIcon icon={item.icon} aria-hidden="true" />{item.label}</button>)}</div>}</div>
       </nav>
     </header>
   );
