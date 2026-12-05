@@ -1,13 +1,17 @@
 .app-header { position: sticky; top: 16px; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 34px; padding: 12px 14px 12px 18px; border: 1px solid #263653; border-radius: 16px; background: #1e2a40; box-shadow: 0 14px 30px #21304d2b; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 180px; color: #f8faff; }
 .brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: #aab8ff; color: #1e2a40; font-weight: 900; }
+.brand-mark ion-icon { width: 19px; height: 19px; }
 .brand strong, .brand small { display: block; line-height: 1.15; }
 .brand small { margin-top: 3px; color: #b8c3d6; font-size: .68rem; }
-.app-navigation { display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: #172136; }
-.app-navigation button { padding: 9px 16px; border-radius: 7px; background: transparent; color: #c7d0df; font-weight: 750; }
+.app-navigation { display: flex; gap: 4px; min-width: 0; padding: 4px; border-radius: 10px; background: #172136; overflow-x: auto; scrollbar-width: none; }
+.app-navigation::-webkit-scrollbar { display: none; }
+.app-navigation button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 16px; border-radius: 7px; background: transparent; color: #c7d0df; font-weight: 750; }
 .app-navigation button:hover:not(:disabled) { color: #fff; background: #30405d; }
 .app-navigation button:disabled, .logout-button:disabled { cursor: wait; opacity: .55; }
 .app-navigation button.active { background: #aab8ff; color: #1e2a40; }
-.logout-button { padding: 9px 13px; border: 1px solid #70809c; border-radius: 8px; background: transparent; color: #ffb6bd; font-weight: 700; }
+.nav-icon { display: none; font-size: 1.35rem; line-height: 1; }
+.app-navigation ion-icon, .logout-button ion-icon { width: 18px; height: 18px; flex: 0 0 auto; }
+.logout-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 13px; border: 1px solid #70809c; border-radius: 8px; background: transparent; color: #ffb6bd; font-weight: 700; }
 .logout-button:hover:not(:disabled) { background: #493345; color: #fff; }
-@media (max-width: 560px) { .app-header { top: 8px; gap: 8px; margin-bottom: 22px; padding: 8px; } .brand { min-width: 34px; } .brand div { display: none; } .app-navigation { flex: 1; } .app-navigation button { flex: 1; min-height: 42px; padding: 9px 8px; font-size: .9rem; } .logout-button { min-height: 42px; padding: 8px 10px; font-size: .85rem; } }
+@media (max-width: 560px) { .app-header { position: fixed; top: auto; right: 8px; bottom: 8px; left: 8px; width: auto; max-width: none; gap: 8px; margin: 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); border-radius: 18px; box-shadow: 0 4px 28px #21304d3d; } .brand { display: none; } .app-navigation { flex: 1 1 auto; min-width: 0; gap: 4px; padding: 0; background: transparent; } .app-navigation button { flex: 0 0 76px; min-width: 76px; flex-direction: column; gap: 3px; min-height: 54px; padding: 6px 8px; border-radius: 10px; font-size: .82rem; } .app-navigation button.active { background: #aab8ff; } .nav-label { display: block; } .app-menu-actions { gap: 4px; } .menu-more-button { display: none; } .logout-button { flex: 0 0 64px; min-width: 64px; flex-direction: column; gap: 3px; min-height: 54px; padding: 6px 5px; border: 0; font-size: .82rem; } }

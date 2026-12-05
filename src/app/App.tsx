@@ -3,8 +3,7 @@ import { api, clearAccessToken } from '../services/api';
 import { DashboardPage } from '../pages/DashboardPage/DashboardPage';
 import { LoginPage } from '../pages/LoginPage/LoginPage';
 import { TasksPage } from '../pages/TasksPage/TasksPage';
-
-type Page = 'today' | 'tasks';
+import { Page } from './navigation';
 
 const savedPage = localStorage.getItem('organizador_page');
 

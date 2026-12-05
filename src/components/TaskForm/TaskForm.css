@@ -1,1 +1,7 @@
-.task-form { margin-top: 24px; padding: 20px; } .days { display: flex; gap: 6px; flex-wrap: wrap; margin: 16px 0; } .days button { padding: 7px 10px; border-radius: 8px; background: #eef2f7; color: #53627a; } .days button.selected { background: #aab8ff; color: #172033; } .form-row { display: flex; align-items: end; justify-content: space-between; gap: 16px; } .form-row label { margin: 0; width: 140px; }
+.task-form { width: 100%; max-width: 100%; margin-top: 24px; padding: 20px; }
+.days { display: flex; gap: 6px; flex-wrap: wrap; margin: 16px 0; }
+.days button { padding: 7px 10px; border-radius: 8px; background: #eef2f7; color: #53627a; }
+.days button.selected { background: #aab8ff; color: #172033; }
+.form-row { display: flex; align-items: end; justify-content: space-between; gap: 16px; min-width: 0; }
+.form-row label { margin: 0; width: 140px; }
+@media (max-width: 560px) { .task-form { padding: 16px; } .form-row { align-items: stretch; flex-direction: column; gap: 12px; } .form-row label { width: 100%; } }

@@ -22,6 +22,13 @@ Copie `.env.example` para `.env`, confira `VITE_API_URL=http://localhost:3333`, 
 
 O app sempre começa validando `/auth/me`; sem sessão, a única tela exibida é o login. Não existe fluxo de cadastro no frontend.
 
+## Documentação para evolução
+
+- [Arquitetura](docs/ARCHITECTURE.md)
+- [Guia visual](docs/VISUAL-GUIDE.md)
+- [Guia de CSS responsivo](docs/CSS-GUIDE.md)
+- [Guia de mudanças](docs/CHANGE-GUIDE.md)
+
 ## Deploy no Vercel
 
 Importe este repositório, deixe o framework como Vite e configure `VITE_API_URL` com a URL pública da API no Render. O build é `npm run build` e o diretório de saída é `dist`.

@@ -8,7 +8,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@ionic/react": "^9.0.15",
     "@vitejs/plugin-react": "^5.0.4",
+    "ionicons": "^8.1.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "typescript": "^5.9.3",
