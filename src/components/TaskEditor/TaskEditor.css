@@ -2,8 +2,15 @@
 .task-editor fieldset { min-width: 0; padding: 0; border: 0; }
 .task-editor fieldset:disabled { opacity: .6; }
 .editor-heading, .editor-footer, .weekday-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.editor-heading-actions { display: flex; align-items: center; gap: 12px; }
+.editor-heading-actions > button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 6.5rem; min-width: 6.5rem; box-sizing: border-box; margin: 0; }
 .editor-heading h2 { margin-top: 5px; font-size: 1.2rem; }
+.editor-heading .eyebrow { font-size: .85rem; }
+.editor-heading h2 { font-size: 1.5rem; }
+.editor-submit-button { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; white-space: nowrap; }
+.form-error { margin: 14px 0 0; padding: 10px 12px; border: 1px solid #efc9ce; border-radius: 9px; background: #fff0f0; color: #a04d59; font-size: .9rem; font-weight: 700; }
 .optional { color: #68758b; font-weight: 400; }
+.field-label { display: block; }
 textarea { min-height: 78px; resize: vertical; }
 .weekday-section { margin-top: 20px; }
 .weekday-heading label { margin: 0 0 10px; }
@@ -14,9 +21,23 @@ textarea { min-height: 78px; resize: vertical; }
 .editor-days button:hover { border-color: #687fe3; background: #e2e8fb; }
 .editor-days button.selected { border-color: #5369d6; background: #aab8ff; color: #172033; box-shadow: inset 0 0 0 2px #d9dfff; }
 .editor-days button.selected span { border-color: #263653; background: #263653; color: #fff; }
-.editor-footer { align-items: end; margin-top: 22px; }
-.editor-footer label { margin: 0; width: 140px; }
-.text-button { background: transparent; color: #68758b; padding: 4px; }
+.editor-footer { display: grid; gap: 14px; margin-top: 22px; }
+.editor-footer label { display: grid; gap: 6px; margin: 0; width: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.field-title { color: #344158; font-size: .9rem; font-weight: 700; }
+.frequency-control { display: flex; align-items: center; width: 220px; margin-top: 0; }
+.frequency-step { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; padding: 0 !important; border: 1px solid #bdc9da; background: #e9eef8 !important; color: #5269a6 !important; }
+.frequency-step:hover:not(:disabled) { background: #dce4f5 !important; }
+.frequency-step ion-icon { width: 19px; height: 19px; }
+.frequency-control input { width: 70px; height: 42px; padding: 8px; border-radius: 0; border-inline: 0; text-align: center; font-size: 1.1rem; font-weight: 850; }
+.reward-field select { width: 100%; min-height: 42px; margin-top: 0; font-size: .95rem; }
+.editor-footer > button { justify-self: end; }
+.text-button { background: transparent; color: #68758b; padding: 12px 20px; }
+.editor-heading-actions ion-icon { width: 17px; height: 17px; flex: 0 0 auto; }
 .text-button:hover { color: #5269a6; background: #e9eef8; }
+.editor-modal-backdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: #17203399; }
+.editor-confirmation { width: min(100%, 390px); padding: 24px; }
+.editor-confirmation h2 { font-size: 1.3rem; }
+.editor-confirmation p { margin: 8px 0 20px; color: #68758b; }
+.editor-confirmation-actions { display: flex; justify-content: flex-end; gap: 10px; }
 .editor-loading { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 16px; color: #5269a6; font-size: .85rem; font-weight: 700; }
-@media (max-width: 560px) { .task-editor { padding: 18px 16px; } .editor-heading { align-items: flex-start; } .editor-heading h2 { font-size: 1.15rem; } .editor-days { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .editor-days button { min-height: 56px; font-size: .9rem; } .editor-footer { align-items: stretch; flex-direction: column; gap: 14px; } .editor-footer label { width: 100%; } .editor-footer > button { width: 100%; min-height: 48px; } }
+@media (max-width: 560px) { .task-editor { padding: 18px 16px; } .editor-heading { align-items: stretch; flex-direction: column; gap: 10px; } .editor-heading-actions { align-items: center; justify-content: flex-start; flex-direction: row; gap: 12px; width: 100%; } .editor-heading-actions > button { width: 6.5rem; min-width: 6.5rem; } .editor-heading .eyebrow { font-size: .85rem; } .editor-heading h2 { font-size: 1.4rem; } .editor-days { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .editor-days button { min-height: 56px; font-size: .9rem; } .editor-footer { gap: 12px; } .editor-footer label { width: 100%; padding: 0; } .frequency-control { width: 220px; } .reward-field select { min-width: 0; width: 100%; } .editor-confirmation-actions { flex-direction: column-reverse; } .editor-confirmation-actions button { width: 100%; min-height: 48px; } }
