@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { api } from '../../services/api';
+import { api, saveAccessToken } from '../../services/api';
 import './LoginPage.css';
 
 type Props = { onLogin: () => void };
@@ -12,7 +12,7 @@ export function LoginPage({ onLogin }: Props) {
 
   async function submit(event: FormEvent) {
     event.preventDefault(); setError(''); setLoading(true);
-    try { const result = await api<{ accessToken: string }>('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }); sessionStorage.setItem('organizador_access_token', result.accessToken); onLogin(); }
+    try { const result = await api<{ accessToken: string }>('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }); saveAccessToken(result.accessToken); onLogin(); }
     catch (exception) { setError(exception instanceof Error ? exception.message : 'Falha no login'); }
     finally { setLoading(false); }
   }
