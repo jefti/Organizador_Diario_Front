@@ -9,7 +9,7 @@ export function DateNavigator({ date, completed, total, loading = false, onChang
   const today = localIsoDate();
   const calendarInput = useRef<HTMLInputElement>(null);
   function openCalendar() { if (loading) return; const input = calendarInput.current; if (!input) return; if ('showPicker' in input && typeof input.showPicker === 'function') input.showPicker(); else input.click(); }
-  return <section className={`date-navigator ${loading ? 'loading' : ''}`} aria-busy={loading}>
+  return <section className={`date-navigator ${loading ? 'is-loading' : ''}`} aria-busy={loading}>
     <div className="date-toolbar"><span className="date-context">PERÍODO</span><div className="date-actions">
       {date !== today && <button disabled={loading} className="date-action" onClick={() => onChange(today)}>Voltar para hoje</button>}
       <button disabled={loading} className="date-action" onClick={openCalendar}>Calendário</button>
