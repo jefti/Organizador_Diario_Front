@@ -1,9 +1,17 @@
-import { checkmarkOutline, homeOutline } from 'ionicons/icons';
+import { checkmarkCircleOutline, folderOpenOutline, listOutline } from 'ionicons/icons';
 
-export type Page = 'today' | 'tasks';
-export type NavigationItem = { page: Page; label: string; icon: typeof homeOutline };
+export type Page = 'today' | 'tasks' | 'profile';
+export type NavigationItem = { page: Page; label: string; icon: typeof listOutline };
 
-export const navigationItems: NavigationItem[] = [
-  { page: 'today', label: 'Diário', icon: homeOutline },
-  { page: 'tasks', label: 'Tarefas', icon: checkmarkOutline },
+export const primaryNavigationItems: NavigationItem[] = [
+  { page: 'today', label: 'Tarefas', icon: listOutline },
 ];
+
+export const registrationItems: NavigationItem[] = [
+  { page: 'tasks', label: 'Tarefas', icon: checkmarkCircleOutline },
+];
+
+export const registrationMenu = {
+  label: 'Cadastros',
+  icon: folderOpenOutline,
+};
