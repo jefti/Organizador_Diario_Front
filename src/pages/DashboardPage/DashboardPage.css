@@ -1,7 +1,18 @@
-.dashboard-page { width: min(100%, 720px); max-width: 100%; margin: 0 auto; padding: 16px 20px 48px; }
+.dashboard-page { width: min(100%, 1100px); max-width: 100%; margin: 0 auto; padding: 16px 20px 48px; }
 .page-intro { margin: 0 0 24px; }
 .page-intro h1 { margin-top: 7px; }
 .task-list { display: grid; gap: 12px; }
 .day-loading { min-height: 76px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px; color: #5269a6; font-size: .9rem; font-weight: 750; }
 .empty { padding: 30px; text-align: center; color: #718078; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: #17203399; }
+.feedback-modal { width: min(100%, 390px); padding: 30px 26px; text-align: center; box-shadow: 0 24px 60px #1720334d; }
+.feedback-icon { width: 74px; height: 74px; margin: 0 auto 14px; padding: 16px; border-radius: 50%; }
+.success-icon { background: #c9ebe5; color: #28766f; }
+.warning-icon { background: #fff0cf; color: #a16d14; }
+.feedback-modal h2 { margin: 10px 0 6px; font-size: 1.6rem; }
+.feedback-modal p { margin: 0 0 20px; color: #68758b; }
+.reward-summary { display: flex; justify-content: center; gap: 10px; margin: 18px 0 24px; }
+.reward-summary strong { padding: 9px 12px; border-radius: 10px; background: #eef2f7; color: #5269a6; }
+.modal-actions { display: flex; justify-content: center; gap: 10px; }
+.modal-actions button { min-width: 110px; }
 @media (max-width: 560px) { .dashboard-page { width: 100%; padding: 12px 10px 24px; } .page-intro { margin-bottom: 12px; } .day-loading { min-height: 56px; padding: 12px; font-size: 1rem; } .empty { padding: 18px 12px; } }

@@ -7,4 +7,7 @@ export type Task = {
   completedCount: number;
   completions: number[];
   done: boolean;
+  experienceDifficulty: 'LOW' | 'MEDIUM' | 'HIGH' | 'VERY_HIGH';
+  experienceReward: number;
+  coinReward: number;
 };

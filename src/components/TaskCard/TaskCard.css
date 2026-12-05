@@ -1,12 +1,14 @@
 .task-card { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 20px; border-left: 4px solid #cbd5e3; transition: background .2s, border-color .2s, transform .2s; }
 .task-card.in-progress { border-left-color: #8294e9; background: #f5f7ff; }
-.task-card.done { border-left-color: #5369d6; background: #edf1ff; }
-.task-card.done h2 { color: #5369a6; text-decoration: line-through; }
+.task-card.done { border-left-color: #4aa79d; background: #e3f4f0; }
+.task-card.done h2 { color: #28766f; text-decoration: line-through; }
 .task-card p { margin: 4px 0; color: #68758b; font-size: .95rem; }
+.task-reward { display: block; margin-top: 5px; color: #5269a6; font-weight: 750; }
 .task-card-content { min-width: 0; }
 .task-card-title { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
 .task-status { display: inline-flex; padding: 3px 7px; border-radius: 99px; background: #eef2f7; color: #68758b; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
-.done .task-status { background: #dbe2ff; color: #4359a7; }
+.done .task-status { background: #c9ebe5; color: #28766f; }
+.task-card.done .occurrence-button.checked { border-color: #3b958b; background: #3b958b !important; }
 .occurrences { display: flex; gap: 8px; flex-shrink: 0; }
 .occurrence-button { display: grid; place-items: center; width: 42px; height: 42px; padding: 0 !important; border: 1px solid #bdc9da; border-radius: 10px !important; background: #eef2f7 !important; color: #52627a !important; font-size: .95rem; font-weight: 800; transition: background .15s, border .15s, transform .15s; }
 .occurrence-button:hover:not(:disabled) { border-color: #5369d6; background: #e0e6ff !important; transform: translateY(-1px); }
