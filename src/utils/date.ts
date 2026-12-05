@@ -11,3 +11,4 @@ export const shiftDate = (date: Date, days: number) => {
   return localIsoDate(shifted);
 };
 export const formatDate = (value: string) => new Date(`${value}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
+export const formatNumericDate = (value: string) => new Date(`${value}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
